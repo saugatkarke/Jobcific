@@ -66,6 +66,7 @@ export default async function AccountPage({
     <MarketingShell>
       <AccountProvider
         checkoutSuccess={checkout === "success"}
+        extensionConnected={extension === "connected"}
         extensionConnections={extensionConnections}
         initialEntitlement={initialEntitlement}
         viewer={viewer}
@@ -76,14 +77,6 @@ export default async function AccountPage({
         >
           <div className="col-span-12 flex flex-col justify-center px-5 py-14 md:col-span-6 md:px-8 md:py-16">
             <AccountWelcome />
-            {extension === "connected" ? (
-              <p
-                role="status"
-                className="mt-4 rounded-[4px] border border-[var(--mint)] bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-950"
-              >
-                Extension connected: Pro features are ready.
-              </p>
-            ) : null}
             <h1 className="hero-enter hero-enter-2 mt-2 text-4xl font-bold tracking-tight md:text-5xl">
               Your dashboard
             </h1>

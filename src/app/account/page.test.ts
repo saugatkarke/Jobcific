@@ -203,10 +203,15 @@ describe("account portal", () => {
     expect(client).not.toContain("Upgrade to unlock Hide jobs and ATS scores.");
   });
 
-  it("shows extension success only for the connected query state", () => {
+  it("opens a connected-extension sheet for the connected query state", () => {
     expect(page).toContain("extension?: string");
     expect(page).toContain('extension === "connected"');
-    expect(page).toContain("Extension connected: Pro features are ready.");
+    expect(page).toContain(
+      "extensionConnected={extension === \"connected\"}",
+    );
+    expect(page).not.toContain("Extension connected: Pro features are ready.");
+    expect(client).toContain("ExtensionConnectedSheet");
+    expect(client).toContain("extensionConnected");
   });
 
   it("styles the plan as a branded panel without the access kicker", () => {

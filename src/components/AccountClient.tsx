@@ -34,6 +34,7 @@ import {
   IconXCircle,
 } from "./icons";
 import { AvatarPicker } from "./AvatarPicker";
+import { ExtensionConnectedSheet } from "./ExtensionConnectedSheet";
 import { PlanChangeSheet } from "./PlanChangePanel";
 import { ChromeMark } from "./HeroInstallSplit";
 import {
@@ -55,6 +56,7 @@ export type AccountViewer = {
 
 type AccountState = {
   ent: AccountEntitlement | null;
+  extensionConnected: boolean;
   extensionConnections: ExtensionConnection[];
   notice: string;
   viewer: AccountViewer | null;
@@ -63,6 +65,7 @@ type AccountState = {
 
 const AccountContext = createContext<AccountState>({
   ent: null,
+  extensionConnected: false,
   extensionConnections: [],
   notice: "",
   viewer: null,
@@ -86,12 +89,14 @@ async function fetchEntitlement(): Promise<AccountEntitlement> {
 
 export function AccountProvider({
   checkoutSuccess,
+  extensionConnected = false,
   extensionConnections = [],
   initialEntitlement,
   viewer,
   children,
 }: {
   checkoutSuccess: boolean;
+  extensionConnected?: boolean;
   extensionConnections?: ExtensionConnection[];
   initialEntitlement: AccountEntitlement | null;
   viewer: AccountViewer | null;
@@ -140,6 +145,7 @@ export function AccountProvider({
     <AccountContext.Provider
       value={{
         ent,
+        extensionConnected,
         extensionConnections,
         notice: checkoutNotice(checkoutSuccess, ent),
         viewer,
@@ -580,11 +586,15 @@ export function AccountExtensionCard() {
 const FREE_UNAVAILABLE = ["Hide / Unhide job cards", "ATS score results"];
 
 export function AccountClient() {
-  const { ent } = useAccount();
+  const { ent, extensionConnected, extensionConnections } = useAccount();
   const isPro = ent?.plan === "pro";
 
   return (
     <div className="space-y-8">
+      <ExtensionConnectedSheet
+        open={extensionConnected}
+        connections={extensionConnections}
+      />
       <AccountExtensionCard />
 
       {/* What you get */}
