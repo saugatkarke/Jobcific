@@ -562,7 +562,7 @@ export function AccountExtensionCard() {
         </PendingLink>
       </div>
       <p className="mt-5 text-sm text-[var(--muted)]">
-        Then search as usual on Indeed, LinkedIn, Seek Australia, or Seek New Zealand.
+        Then search as usual on Indeed, LinkedIn, or Seek.
       </p>
       <ul className="mt-3 space-y-2">
         {JOB_BOARD_LINKS.map((board) => (
