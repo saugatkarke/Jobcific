@@ -8,6 +8,7 @@ import { BtnSpinner, PendingLink } from "./BusyButton";
 import { Logo } from "./Logo";
 import { useSession } from "./SessionProvider";
 import { Skeleton, SkeletonBlock } from "./Skeleton";
+import { HeaderExtensionsMenu } from "./HeaderExtensionsMenu";
 import { UserAvatar } from "./UserAvatar";
 import { APP_NAME } from "@/lib/copy";
 
@@ -93,6 +94,9 @@ export function SiteHeader() {
           >
             Privacy
           </Link>
+          {email ? (
+            <HeaderExtensionsMenu align="start" />
+          ) : null}
         </nav>
       </div>
       <div className="col-span-8 flex h-20 items-center justify-end gap-2 px-3 text-sm md:col-span-5 md:gap-3 md:px-4">
@@ -100,6 +104,7 @@ export function SiteHeader() {
           <HeaderSessionSkeleton />
         ) : email ? (
           <>
+            <HeaderExtensionsMenu align="end" compact className="md:hidden" />
             <Link
               href="/account"
               aria-label={name ? `${name}, account` : "Account"}

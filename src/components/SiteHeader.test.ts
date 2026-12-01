@@ -50,6 +50,21 @@ describe("site header session state", () => {
     expect(header).not.toContain("IconUser");
   });
 
+  it("shows an Extension status menu only after sign-in", () => {
+    const signedIn = header.slice(
+      header.indexOf(") : email ? ("),
+      header.indexOf(") : ("),
+    );
+    expect(signedIn).toContain(
+      '<HeaderExtensionsMenu align="end" compact className="md:hidden" />',
+    );
+    const signedOut = header.slice(header.indexOf(") : ("));
+    expect(signedOut).not.toContain("HeaderExtensionsMenu");
+    const nav = header.slice(header.indexOf("<nav"), header.indexOf("</nav>"));
+    expect(nav).toContain('<HeaderExtensionsMenu align="start" />');
+    expect(nav).toContain("{email ? (");
+  });
+
   it("reserves space for the name while the session loads", () => {
     const skeleton = header.slice(
       header.indexOf("function HeaderSessionSkeleton"),
