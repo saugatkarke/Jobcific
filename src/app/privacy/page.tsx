@@ -60,9 +60,10 @@ export default function PrivacyPage() {
           not used to read your tracked jobs.
         </li>
         <li>
-          ATS scoring content: when cloud ATS scoring runs, we receive the
-          resume text and job description text for that request, plus the
-          Indeed, LinkedIn, or Seek job identifier. See section 4 for how that works.
+          ATS scoring content: when on-device scoring is unavailable, the
+          resume text and job description text go to Google Gemini to produce
+          the score. Email addresses, phone numbers, and profile links are
+          redacted first. We do not store that text. See section 4.
         </li>
         <li>
           ATS usage counts: the number of ATS scores reserved in your current
@@ -109,8 +110,10 @@ export default function PrivacyPage() {
         <li>Process Pro subscriptions through Paddle and keep entitlement in sync.</li>
         <li>Let the connected Chrome extension read whether you have Pro.</li>
         <li>
-          Generate a cloud ATS score from the resume and job text you submit,
-          and reserve allowance before any new ATS score is generated.
+          Generate an ATS score with Google Gemini when on-device scoring is
+          unavailable, after contact details are redacted, and reserve
+          allowance before any new ATS score is generated. We do not store the
+          resume or job text.
         </li>
         <li>Respond to support requests and meet legal obligations.</li>
       </ul>
@@ -143,11 +146,11 @@ export default function PrivacyPage() {
         The Indeed, LinkedIn, and Seek extensions store your tracked jobs,
         hidden jobs, board state, and your uploaded resume text on your device.
         An extension contacts this website to read whether your plan is Pro or
-        Free and, for cloud ATS scoring only, to send the resume and job text
-        described in section 4. It does not send your tracked jobs, notes, or
-        statuses to us. Uninstalling an extension does not delete your website
-        account, and removing the resume in the extension popup deletes the
-        local copy.
+        Free and, when on-device scoring is unavailable, so Google Gemini can
+        score the redacted resume and job text described in section 4. It does
+        not send your tracked jobs, notes, or statuses to us. Uninstalling an
+        extension does not delete your website account, and removing the resume
+        in the extension popup deletes the local copy.
       </p>
 
       <h2>9. Cookies</h2>
@@ -164,8 +167,9 @@ export default function PrivacyPage() {
         <li>Resend, to deliver account email.</li>
         <li>
           {GEMINI_PROVIDER_NAME}, which receives the resume text and job
-          description text for a cloud ATS score so it can return that score. It
-          receives nothing else about you: no name, email, account ID, or
+          description text for a cloud ATS score so it can return that score.
+          Email addresses, phone numbers, and profile links are redacted before
+          that request. Gemini receives no account email, account ID, or
           billing data.
         </li>
         <li>

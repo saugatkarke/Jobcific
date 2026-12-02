@@ -7,7 +7,7 @@ export const LEGAL_PAGES = [
 export const SELLER_LEGAL_NAME = "Saugat Karki";
 export const SELLER_ABN = "59 615 422 149";
 export const SUPPORT_EMAIL = "riosaugat@gmail.com";
-export const LEGAL_LAST_UPDATED = "22 November 2026";
+export const LEGAL_LAST_UPDATED = "2 December 2026";
 export const SITE_URL = "https://www.jobcific.com";
 export const PADDLE_BUYER_PORTAL = "https://paddle.net";
 export const PADDLE_HELP_EMAIL = "help@paddle.com";
@@ -29,7 +29,7 @@ export const ATS_ON_DEVICE_STATEMENT =
   "When Chrome's built-in on-device AI is available, ATS scoring runs entirely in your browser and neither your resume text nor the job description leaves your device.";
 
 export const ATS_CLOUD_STATEMENT =
-  "When built-in on-device AI is unavailable, the extension sends your resume text and the job description text to Jobcific, and Jobcific sends that text to the Google Gemini API to generate the score. We use that text only to produce your score and do not use it to train models.";
+  "When built-in on-device AI is unavailable, email addresses, phone numbers, and profile links are redacted from the resume, and the resume text and job description text go to the Google Gemini API only to generate that score. Jobcific does not store that text and does not use it to train models.";
 
 export const ATS_NO_PERSONAL_API_KEY_STATEMENT =
   "ATS scoring no longer uses a personal AI provider API key. You do not enter or store one, and we do not hold one for you.";

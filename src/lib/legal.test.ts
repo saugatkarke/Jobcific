@@ -80,12 +80,16 @@ describe("ATS privacy disclosures", () => {
     expect(ATS_ON_DEVICE_STATEMENT).toMatch(/leaves your device/i);
   });
 
-  it("says cloud scoring sends resume and job text to Jobcific and Gemini", () => {
+  it("says cloud scoring sends redacted resume text to Gemini and does not store it", () => {
     expect(ATS_CLOUD_STATEMENT).toMatch(/unavailable/i);
     expect(ATS_CLOUD_STATEMENT).toMatch(/resume text/i);
     expect(ATS_CLOUD_STATEMENT).toMatch(/job description text/i);
-    expect(ATS_CLOUD_STATEMENT).toMatch(/Jobcific/);
+    expect(ATS_CLOUD_STATEMENT).toMatch(/redacted/i);
     expect(ATS_CLOUD_STATEMENT).toMatch(/Google Gemini API/);
+    expect(ATS_CLOUD_STATEMENT).toMatch(/does not store/i);
+    expect(ATS_CLOUD_STATEMENT).not.toMatch(
+      /sends your resume text and the job description text to Jobcific/i,
+    );
   });
 
   it("denies any personal AI provider API key", () => {
@@ -130,8 +134,9 @@ describe("privacy policy page", () => {
       page.indexOf("Chrome extension</h2>"),
       page.indexOf("Cookies</h2>"),
     );
-    expect(section).toMatch(/cloud ATS scoring/i);
-    expect(section).toMatch(/does not send\s*\n?\s*your tracked jobs/i);
+    expect(section).toMatch(/Google Gemini/);
+    expect(section).toMatch(/redacted resume and job text/i);
+    expect(section).toMatch(/not send your tracked jobs/i);
   });
 
   it("names Gemini as a service provider under sharing", () => {
@@ -189,15 +194,15 @@ describe("privacy policy page", () => {
 
 describe("legal last-updated stamp", () => {
   it("is the date of the latest policy change", () => {
-    expect(LEGAL_LAST_UPDATED).toBe("22 November 2026");
+    expect(LEGAL_LAST_UPDATED).toBe("2 December 2026");
   });
 
   it("is a real, parseable date", () => {
     const parsed = new Date(`${LEGAL_LAST_UPDATED} UTC`);
     expect(Number.isNaN(parsed.getTime())).toBe(false);
     expect(parsed.getUTCFullYear()).toBe(2026);
-    expect(parsed.getUTCMonth()).toBe(10);
-    expect(parsed.getUTCDate()).toBe(22);
+    expect(parsed.getUTCMonth()).toBe(11);
+    expect(parsed.getUTCDate()).toBe(2);
   });
 
   it("is rendered once at the top of every legal page", () => {
@@ -222,8 +227,11 @@ describe("marketing FAQ", () => {
     expect(faq).not.toContain("ATS API keys");
   });
 
-  it("discloses the cloud ATS fallback path", () => {
-    expect(faq).toMatch(/Google Gemini API/);
-    expect(faq).toMatch(/on-device/i);
+  it("discloses Gemini scoring with redacted contact details and no stored text", () => {
+    expect(faq).toMatch(/Google Gemini/);
+    expect(faq).toMatch(/on your device/i);
+    expect(faq).toMatch(/redacted/i);
+    expect(faq).toMatch(/do not store that text/i);
+    expect(faq).not.toMatch(/to us and on to/i);
   });
 });

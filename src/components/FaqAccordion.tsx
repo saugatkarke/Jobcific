@@ -9,7 +9,7 @@ const ITEMS = [
   },
   {
     q: "Do you store my jobs or resume?",
-    a: "Your tracked jobs, board, notes, and uploaded resume stay in your browser. ATS scoring runs on-device when Chrome's built-in AI is available. When it isn't, the extension sends the resume text and job description to us and on to the Google Gemini API for that one score, and we don't keep that text afterwards. See the Privacy Policy for details.",
+    a: "Your tracked jobs, board, notes, and uploaded resume stay in your browser. ATS scoring runs on your device when Chrome's built-in AI is available. When it isn't, email addresses, phone numbers, and profile links are redacted, and the resume and job description go to Google Gemini only to produce that score. We do not store that text. See the Privacy Policy for details.",
   },
   {
     q: "How do payments work?",
