@@ -10,12 +10,12 @@ import {
   IconShield,
   IconUser,
 } from "@/components/icons";
-import { HeroInstallSplit } from "@/components/HeroInstallSplit";
+import { HeroInstallLinks } from "@/components/HeroInstallLinks";
+import { HeroPlatformCycle } from "@/components/HeroPlatformCycle";
 import { MarketingShell } from "@/components/MarketingShell";
 import { MeshHero } from "@/components/MeshHero";
 import { GridBand } from "@/components/PageGrid";
 import { Reveal } from "@/components/Reveal";
-import { SupportedMarkets } from "@/components/SupportedMarkets";
 import { INDEED_CWS_URL, LINKEDIN_CWS_URL, SEEK_CWS_URL } from "@/lib/cws";
 
 const noteFont = Caveat({
@@ -30,20 +30,20 @@ export default function HomePage() {
       <GridBand as="section" className="border-b border-[var(--line)]">
         <MeshHero>
           <div className="mx-auto max-w-5xl px-5 pb-16 pt-16 text-center md:px-6 md:pb-20">
-            <h1 className="hero-enter hero-enter-2 text-4xl font-bold tracking-tight md:text-6xl">
+            <h1 className="hero-enter hero-enter-2 hero-title text-4xl font-bold tracking-tight md:text-6xl">
               Built for <span className="italic">serious job</span> searches
               <br />
-              on Indeed, LinkedIn, and Seek.
+              on <HeroPlatformCycle />
             </h1>
             <p className="hero-enter hero-enter-3 mx-auto mt-5 max-w-xl text-[var(--muted)]">
-              The salary is buried. The publish date is buried.
+              See what job boards do not tell you.
             </p>
             <p className="hero-enter hero-enter-3 mx-auto mt-3 max-w-xl italic text-[var(--muted)]">
-              Jobcific reveals both, plus how many people already applied and
-              how your resume scores.
+              Reveal the real details, score your resume against the role, and
+              track every application privately in your browser.
             </p>
             <div className="hero-cta hero-enter hero-enter-4 mt-8">
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-col items-center gap-3">
                 <PendingLink
                   href="/pricing"
                   className="btn-primary btn-pro gap-1.5"
@@ -52,58 +52,17 @@ export default function HomePage() {
                   <ProCrystal />
                   Get Pro
                 </PendingLink>
-                <div className="hero-install-anchor">
-                  <HeroInstallSplit
-                    indeedUrl={INDEED_CWS_URL}
-                    linkedinUrl={LINKEDIN_CWS_URL}
-                    seekUrl={SEEK_CWS_URL}
-                  />
-                  <div className="hero-nosignup-callout">
-                    <svg
-                      className="hero-nosignup-arrow hero-nosignup-arrow-mobile"
-                      viewBox="0 0 60 40"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M54 32C30 34 12 26 10 6"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="M4.5 12L10 4L15.5 12"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="miter"
-                      />
-                    </svg>
-                    <svg
-                      className="hero-nosignup-arrow hero-nosignup-arrow-desktop"
-                      viewBox="0 0 160 70"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M148 16C108 52 26 62 26 30"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="M19.3 38.1L26 28L32.7 38.1"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="miter"
-                      />
-                    </svg>
-                    <p className={`hero-nosignup ${noteFont.className}`}>
-                      No sign up needed
-                    </p>
-                  </div>
-                </div>
+                <p className="text-xs font-medium text-[var(--muted)]">
+                  Pro costs less than a latte, starting at only $4.99/month.
+                </p>
+                <p className={`hero-nosignup ${noteFont.className}`}>
+                  Add to the Chrome, No sign up required!
+                </p>
+                <HeroInstallLinks
+                  indeedUrl={INDEED_CWS_URL}
+                  linkedinUrl={LINKEDIN_CWS_URL}
+                  seekUrl={SEEK_CWS_URL}
+                />
               </div>
             </div>
           </div>
@@ -129,12 +88,6 @@ export default function HomePage() {
         >
           <FeatureBento />
         </Reveal>
-      </GridBand>
-
-      <GridBand as="section" className="border-b border-[var(--line)]">
-        <div className="trust-band col-span-12 flex justify-center px-5 py-5 md:px-6">
-          <SupportedMarkets />
-        </div>
       </GridBand>
 
       <GridBand as="section" className="border-b border-[var(--line)]">
